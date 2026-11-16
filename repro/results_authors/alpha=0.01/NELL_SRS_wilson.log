@@ -1,0 +1,10 @@
+Load NELL dataset.
+KG (real) accuracy: 0.9134408602150538
+Set SRS estimator with confidence level 0.99%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.9186952750890537 stdev=0.022760029070204503
+annotated triples: mean=207.041 stdev=44.47607717009719
+annotation cost (hours): mean=3.645122222222222 stdev=0.7293884643628015
+Estimates stored in ./results/NELL/wilson/SRS_batch=30.tsv
+runtime_seconds: 3

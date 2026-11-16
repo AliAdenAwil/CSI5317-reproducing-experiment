@@ -1,0 +1,10 @@
+Load DBPEDIA dataset.
+KG (real) accuracy: 0.8507063356164384
+Set SRS estimator with confidence level 0.99%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.8541495995302831 stdev=0.02583632457314644
+annotated triples: mean=325.839 stdev=50.40952488567215
+annotation cost (hours): mean=6.053170833333334 stdev=0.9134080732890587
+Estimates stored in ./results/DBPEDIA/bayesHPD/a=-1.0_b=-1.0/SRS_batch=30.tsv
+runtime_seconds: 1830

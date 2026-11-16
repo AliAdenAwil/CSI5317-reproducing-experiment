@@ -1,0 +1,10 @@
+Load DBPEDIA dataset.
+KG (real) accuracy: 0.8507063356164384
+Set TWCS estimator with confidence level 0.95%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.8653433546442532 stdev=0.0403307916240156
+annotated triples: mean=221.841 stdev=83.02506175776011
+annotation cost (hours): mean=2.5516124999999996 stdev=0.9528651415489688
+Estimates stored in ./results/DBPEDIA/bayesHPD/a=-1.0_b=-1.0/TWCS_batch=30_stage2=3.tsv
+runtime_seconds: 545

@@ -1,0 +1,10 @@
+Load FACTBENCH-MQ dataset.
+KG (real) accuracy: 0.5357142857142857
+Set TWCS estimator with confidence level 0.95%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.5333741950455484 stdev=0.02712828971239371
+annotated triples: mean=256.977 stdev=38.75996395516649
+annotation cost (hours): mean=3.108925 stdev=0.47770653384204054
+Estimates stored in ./results/FACTBENCH/MQ/bayesHPD/a=-1.0_b=-1.0/TWCS_batch=30_stage2=3.tsv
+runtime_seconds: 640

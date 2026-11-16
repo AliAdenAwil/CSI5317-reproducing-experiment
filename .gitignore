@@ -1,0 +1,15 @@
+# Allowlist: ignore everything, then include only what belongs in the repo.
+/*
+!/.gitignore
+!/README.md
+!/repro/
+
+# Scratch and caches inside repro/
+repro/.work/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Crop of the published figure (copyright of the paper's authors/ACM);
+# regenerate locally from the paper PDF if needed.
+repro/figures/fig4_paper_original.png

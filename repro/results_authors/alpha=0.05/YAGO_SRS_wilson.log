@@ -1,0 +1,10 @@
+Load YAGO dataset.
+KG (real) accuracy: 0.9920634920634921
+Set SRS estimator with confidence level 0.95%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.9942533524449141 stdev=0.010494308082050196
+annotated triples: mean=40.574 stdev=10.29273843369511
+annotation cost (hours): mean=0.7577638888888889 stdev=0.18422146581404827
+Estimates stored in ./results/YAGO/wilson/SRS_batch=30.tsv
+runtime_seconds: 1

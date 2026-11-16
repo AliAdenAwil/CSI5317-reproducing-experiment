@@ -1,0 +1,10 @@
+Load FACTBENCH-MQ dataset.
+KG (real) accuracy: 0.5357142857142857
+Set SRS estimator with confidence level 0.9%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.5349058325827984 stdev=0.031519106909303166
+annotated triples: mean=266.031 stdev=2.7956850421417028
+annotation cost (hours): mean=4.617837499999999 stdev=0.08113275885650438
+Estimates stored in ./results/FACTBENCH/MQ/wilson/SRS_batch=30.tsv
+runtime_seconds: 3

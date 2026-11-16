@@ -1,0 +1,10 @@
+Load DBPEDIA dataset.
+KG (real) accuracy: 0.8507063356164384
+Set SRS estimator with confidence level 0.95%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.8554016560807193 stdev=0.03030075184484863
+annotated triples: mean=190.002 stdev=32.10870543894545
+annotation cost (hours): mean=3.5963583333333333 stdev=0.5954132855026699
+Estimates stored in ./results/DBPEDIA/wilson/SRS_batch=30.tsv
+runtime_seconds: 3

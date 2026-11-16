@@ -1,0 +1,10 @@
+Load YAGO dataset.
+KG (real) accuracy: 0.9920634920634921
+Set TWCS estimator with confidence level 0.99%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.9900902061606899 stdev=0.009905706009481211
+annotated triples: mean=52.145 stdev=11.930981657991236
+annotation cost (hours): mean=0.6948055555555556 stdev=0.15701666943797712
+Estimates stored in ./results/YAGO/wilson/TWCS_batch=30_stage2=3.tsv
+runtime_seconds: 4

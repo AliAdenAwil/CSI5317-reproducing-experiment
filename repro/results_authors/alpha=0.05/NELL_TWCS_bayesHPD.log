@@ -1,0 +1,10 @@
+Load NELL dataset.
+KG (real) accuracy: 0.9134408602150538
+Set TWCS estimator with confidence level 0.95%.
+Perform KG accuracy evaluation for 1000 times and stop at each iteration when MoE < 0.05
+
+estimated accuracy: mean=0.93272774329282 stdev=0.03656865222965097
+annotated triples: mean=112.021 stdev=68.07264093190042
+annotation cost (hours): mean=1.404348611111111 stdev=0.8527345782179758
+Estimates stored in ./results/NELL/bayesHPD/a=-1.0_b=-1.0/TWCS_batch=30_stage2=3.tsv
+runtime_seconds: 306
