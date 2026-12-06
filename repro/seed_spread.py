@@ -5,9 +5,8 @@ The replay variant of kgacc.py reproduces the authors' code draw for draw
 shows the run-to-run spread of the authors' own experiment. This script
 reads results_reimpl_replay (seed 42) and results_reimpl_replay_seed<N>
 for every other seed present, and reports per configuration the seed-42
-reduction, the range over all seeds, and how far the companion variant
-(own random stream) and the paper-only variant sit from seed 42
-compared with that range.
+reduction, the range (min to max) over all seeds, and whether the companion
+variant (own random stream) and the paper-only variant fall inside that range.
 
 Usage: .venv/bin/python repro/seed_spread.py
 """
@@ -44,8 +43,8 @@ for sampling in ("SRS", "TWCS"):
                          "seed42": r42, "min": r.min(), "max": r.max(), "sd": r.std(ddof=1),
                          "max_shift_from_42": np.abs(r - r42).max(),
                          "rounded_labels": "/".join(sorted({f"{round(v):.0f}" for v in r}, key=float)),
-                         "companion_shift_from_42": abs(comp - r42),
-                         "paper_only_shift_from_42": abs(paper - r42)})
+                         "companion": comp, "companion_inside": r.min() <= comp <= r.max(),
+                         "paper_only": paper, "paper_only_inside": r.min() <= paper <= r.max()})
 
 out = pd.DataFrame(rows)
 out.to_csv(HERE / "seed_spread.csv", index=False)
@@ -55,9 +54,9 @@ print(f"\nseeds: {seeds}")
 print(f"largest shift of a reduction from seed 42: {out['max_shift_from_42'].max():.2f} points")
 print(f"configurations whose rounded label changes with the seed: "
       f"{(out['rounded_labels'].str.count('/') > 0).sum()} of {len(out)}")
-inside = (out["companion_shift_from_42"] <= out["max_shift_from_42"]).sum()
-print(f"companion within the seed range: {inside} of {len(out)}; "
-      f"largest companion shift {out['companion_shift_from_42'].max():.2f} points")
-inside = (out["paper_only_shift_from_42"] <= out["max_shift_from_42"]).sum()
-print(f"paper-only within the seed range: {inside} of {len(out)}; "
-      f"largest paper-only shift {out['paper_only_shift_from_42'].max():.2f} points")
+for name in ("companion", "paper_only"):
+    inside = out[f"{name}_inside"]
+    print(f"{name} inside the seed range: {inside.sum()} of {len(out)}")
+    for _, r in out[~inside].iterrows():
+        print(f"   outside: {r.sampling} {r.dataset} {r.level}  {r[name]:.2f} vs "
+              f"[{r['min']:.2f}, {r['max']:.2f}]")
