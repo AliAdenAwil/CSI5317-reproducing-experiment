@@ -13,10 +13,10 @@ and two-stage weighted cluster sampling (TWCS), on YAGO, NELL, DBPEDIA and FACTB
 
 | Level of reproduction | Outcome |
 | --- | --- |
-| Authors' code, authors' data | All 24 cost-reduction percentages of Figure 4 reproduced exactly |
-| Independent code, same random draws (`replay`) | 48,000 of 48,000 repetitions stop on the same sample as the authors' code |
-| Independent code, own random draws, all details (`companion`) | Every reduction within 2 percentage points of the paper |
-| Independent code from the SIGMOD paper alone (`paper`) | All qualitative claims hold; reductions off by up to 4 points |
+| Authors' code, authors' data | All 24 cost-reduction percentages of Figure 4 reproduced at the paper's whole-percent precision |
+| My code + details from the authors' code, same random draws (`replay`) | 48,000 of 48,000 repetitions stop after the same number of triples as the authors' code, with the same estimate and cost |
+| My code + details from the authors' code, own random draws (`companion`) | Every reduction within 2 percentage points of the paper |
+| My code from the SIGMOD paper alone (`paper`) | All qualitative claims hold; reductions off by up to 4 points |
 
 ![Figure 4 reproduced with the authors' code](repro/figures/fig4_authors_code.png)
 
@@ -31,6 +31,7 @@ and two-stage weighted cluster sampling (TWCS), on YAGO, NELL, DBPEDIA and FACTB
 | `repro/reimpl/tests/check_hpd.py` | Checks the HPD solver against SLSQP and the HPD conditions |
 | `repro/compare_replay.py` | Repetition-by-repetition comparison with the authors' output |
 | `repro/ablation.py` | Error of each variant against the authors' results |
+| `repro/seed_spread.py` | How much each reduction moves when only the seed changes (replay variant, seeds 1–10) |
 | `repro/results_authors/` | Output and logs of the authors' code |
 | `repro/results_reimpl_*/` | Output of each variant of the independent implementation |
 | `repro/figures/` | Reproduced figures (PNG and PDF) |
@@ -66,6 +67,8 @@ bash repro/run_fig4.sh                                   # authors' code, about 
 .venv/bin/python repro/compare_replay.py                 # row-by-row check
 for c in C1 C2 C3 C4; do .venv/bin/python repro/reimpl/kgacc.py --only $c; done
 .venv/bin/python repro/ablation.py
+for s in 1 2 3 4 5 6 7 8 9 10; do .venv/bin/python repro/reimpl/kgacc.py --variant replay --seed $s; done
+.venv/bin/python repro/seed_spread.py
 
 .venv/bin/python repro/plot_fig4.py --results repro/results_reimpl_paper --out fig4_reimpl_paper \
     --title "Figure 4, independent re-implementation from the SIGMOD paper alone"

@@ -429,7 +429,10 @@ def run_cell(job):
         for _ in range(iterations):
             rows.append(run_twcs(clusters, sizes, labels, alpha, interval, rng, solver, opts))
     rows = np.array(rows)
-    dest = ROOT / "repro" / f"results_reimpl_{variant}" / f"alpha={alpha:.2f}"
+    # Runs with a seed other than the default go to their own folder, so the
+    # seed-42 results compared with the authors' run are never overwritten.
+    folder = f"results_reimpl_{variant}" + ("" if seed == 42 else f"_seed{seed}")
+    dest = ROOT / "repro" / folder / f"alpha={alpha:.2f}"
     dest.mkdir(parents=True, exist_ok=True)
     tag = "wilson" if interval == "wilson" else "bayesHPD"
     path = dest / f"{dataset}_{sampling}_{tag}.tsv"
